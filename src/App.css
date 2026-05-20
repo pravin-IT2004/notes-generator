@@ -1,13 +1,51 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
 body {
   background: #0b1220;
   color: #e9eefc;
   margin: 0;
-  font-family: "Segoe UI", system-ui, sans-serif;
+  line-height: 1.6;
 }
 
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* =========================
+   HEADER
+========================= */
 .header {
+  position: sticky;
+  top: 0;
   background: rgba(15, 23, 42, 0.9);
-  padding: 20px;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 1000;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
 }
 
 .logo {
@@ -23,19 +61,315 @@ body {
   color: #7c3aed;
 }
 
-.hero {
-  padding: 100px 20px;
-  text-align: center;
+.nav a {
+  margin: 0 12px;
+  color: #cbd5e1;
+  transition: 0.3s;
 }
 
-.hero h1 span {
+.nav a:hover {
   color: #6ea8fe;
 }
 
+/* =========================
+   BUTTONS
+========================= */
 .btn-primary {
   display: inline-block;
   background: linear-gradient(135deg, #6ea8fe, #7c3aed);
   color: white;
   padding: 10px 18px;
   border-radius: 10px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  display: inline-block;
+  border: 1px solid #6ea8fe;
+  color: #6ea8fe;
+  padding: 10px 18px;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.btn-secondary:hover {
+  background: rgba(110, 168, 254, 0.1);
+}
+
+.full {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+.hero {
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: #6ea8fe;
+}
+
+.hero p {
+  max-width: 600px;
+  margin: auto;
+  color: #aab4d6;
+}
+
+.hero-buttons {
+  margin-top: 25px;
+}
+
+.hero-buttons a {
+  margin: 0 10px;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+.section {
+  padding: 80px 0;
+}
+
+.section h2 {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 40px;
+}
+
+.alt {
+  background: #0f172a;
+}
+
+/* =========================
+   GRID (FEATURES)
+========================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* =========================
+   CARD
+========================= */
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 20px;
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #6ea8fe;
+}
+
+/* =========================
+   HOW IT WORKS
+========================= */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  text-align: center;
+}
+
+.step span {
+  display: inline-block;
+  background: #6ea8fe;
+  color: #0b1220;
+  font-weight: bold;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  line-height: 35px;
+  margin-bottom: 10px;
+}
+
+/* =========================
+   GENERATOR SECTION
+========================= */
+.generator {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.input-card,
+.output-card {
+  width: 100%;
+}
+
+/* =========================
+   FORM ELEMENTS
+========================= */
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  outline: none;
+  font-size: 14px;
+}
+
+textarea {
+  resize: none;
+}
+
+select option {
+  background: #0f172a;
+  color: white;
+}
+
+/* =========================
+   OUTPUT
+========================= */
+.output {
+  min-height: 300px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+.actions {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+}
+
+.actions button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  transition: 0.3s;
+}
+
+.actions button:hover {
+  background: #6ea8fe;
+}
+
+/* =========================
+   VALIDATION ERROR
+========================= */
+.error {
+  color: #ff6b6b;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* =========================
+   NOTE ITEM
+========================= */
+.note-item {
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.note-item:last-child {
+  border-bottom: none;
+}
+
+.note-item h4 {
+  color: #6ea8fe;
+  margin-bottom: 8px;
+}
+
+.note-item p {
+  margin-bottom: 10px;
+  color: #cbd5e1;
+}
+
+.note-item button {
+  background: #ef4444;
+  border: none;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.note-item button:hover {
+  opacity: 0.9;
+}
+
+/* =========================
+   FOOTER
+========================= */
+.footer {
+  padding: 40px 0;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #aab4d6;
+}
+
+.footer-nav {
+  margin-top: 10px;
+}
+
+.footer-nav a {
+  margin: 0 10px;
+  color: #6ea8fe;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .generator {
+    grid-template-columns: 1fr;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .hero-buttons a {
+    display: block;
+    margin: 10px auto;
+    width: fit-content;
+  }
+
+  .header-container {
+    flex-direction: column;
+    gap: 15px;
+  }
 }
